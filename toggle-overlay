@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+RUNTIME_DIR="${XDG_RUNTIME_DIR:-/tmp}"
+PAUSE_FILE="$RUNTIME_DIR/yellow_overlay.pause"
+FORCE_FILE="$RUNTIME_DIR/yellow_overlay.force"
+
+if pgrep -f yellow_overlay.py >/dev/null 2>&1; then
+    # Currently ON -> turn OFF
+    rm -f "$FORCE_FILE"
+    touch "$PAUSE_FILE"
+    pkill -f yellow_overlay.py
+else
+    # Currently OFF -> turn ON
+    rm -f "$PAUSE_FILE"
+    touch "$FORCE_FILE"
+fi
+
+pkill -USR1 -f yellow_overlay_daemon.py
