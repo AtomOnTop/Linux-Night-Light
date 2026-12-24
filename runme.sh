@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 
+sudo add-apt-repository universe
+sudo apt update
 sudo apt install python3-gi gir1.2-gtk-3.0 gir1.2-gtklayershell-0.1
 
 chmod +x toggle-overlay start-yellow-overlay
